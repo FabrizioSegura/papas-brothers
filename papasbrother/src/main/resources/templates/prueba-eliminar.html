@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prototipos - Sistema de Incidencias (SOFTWARE.NET)</title>
+  <style>
+    :root{--accent:#2b6cb0;--muted:#666}
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f7fb;color:#111}
+    header{background:var(--accent);color:#fff;padding:16px 20px}
+    .container{max-width:1000px;margin:20px auto;padding:16px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav button{background:#fff;border:1px solid rgba(0,0,0,0.06);padding:8px 10px;border-radius:6px;cursor:pointer}
+    nav button.active{background:var(--accent);color:#fff;border-color:transparent}
+    section{display:none;padding:16px 0}
+    section.active{display:block}
+    form .row{display:flex;gap:12px;margin-bottom:12px}
+    .col{flex:1}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input[type="text"], textarea, select, input[type="datetime-local"]{width:100%;padding:8px;border-radius:6px;border:1px solid #ddd}
+    textarea{min-height:100px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:6px;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    table th, table td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+    .small{font-size:13px}
+    .card{border:1px solid #eee;padding:12px;border-radius:8px;background:#fafcff}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:18px">Prototipos UI - Sistema de Incidencias (SOFTWARE.NET)</h1>
+  </header>
+
+  <div class="container">
+    <nav aria-label="Navegación prototipos">
+      <button class="active" data-target="r1">1. Registrar incidencia</button>
+      <button data-target="r2">2. Asignar incidencia</button>
+      <button data-target="r3">3. Mis incidencias</button>
+      <button data-target="r4">4. Atender incidencia</button>
+      <button data-target="r5">5. Historial equipo</button>
+      <button data-target="r6">6. Reportes</button>
+      <button data-target="r7">7. Diccionario fallas</button>
+    </nav>
+
+    <!-- 1 -->
+    <section id="r1" class="active">
+      <h2>Registrar incidencia</h2>
+      <form>
+        <div class="row">
+          <div class="col">
+            <label for="codigo">Código del equipo</label>
+            <input id="codigo" type="text" placeholder="EJ: PC-2025-001" />
+          </div>
+          <div class="col">
+            <label for="usuario">Nombre del usuario responsable</label>
+            <input id="usuario" type="text" placeholder="Nombre / Departamento" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label for="fecha">Fecha y hora</label>
+            <input id="fecha" type="datetime-local" />
+          </div>
+          <div class="col">
+            <label for="registrador">Registrado por</label>
+            <select id="registrador">
+              <option>Usuario</option>
+              <option>Técnico</option>
+              <option>Personal Sistemas</option>
+              <option>Jefe de área</option>
+            </select>
+          </div>
+        </div>
+        <label for="desc">Descripción del problema</label>
+        <textarea id="desc" placeholder="Describir el síntoma o error..."></textarea>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button type="button" class="btn">Registrar incidencia</button>
+          <button type="button">Adjuntar evidencia</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2 -->
+    <section id="r2">
+      <h2>Asignar incidencia a técnico</h2>
+      <div class="row">
+        <div class="col">
+          <label for="pendientes">Incidencias pendientes</label>
+          <div class="card">
+            <table>
+              <thead><tr><th>Código</th><th>Problema</th><th>Fecha</th><th>Acción</th></tr></thead>
+              <tbody>
+                <tr><td>PC-001</td><td>No enciende</td><td>2025-10-04</td><td><button>Seleccionar</button></td></tr>
+                <tr><td>PC-045</td><td>BlueScreen</td><td>2025-10-08</td><td><button>Seleccionar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col">
+          <label>Técnicos disponibles</label>
+          <div class="card">
+            <table>
+              <thead><tr><th>Técnico</th><th>Carga</th><th>Asignar</th></tr></thead>
+              <tbody>
+                <tr><td>Juan Pérez</td><td class="small">2 tareas</td><td><button>Asignar</button></td></tr>
+                <tr><td>María Gómez</td><td class="small">1 tarea</td><td><button>Asignar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px"><button class="btn">Guardar asignación</button></div>
+    </section>
+
+    <!-- 3 -->
+    <section id="r3">
+      <h2>Mis incidencias (Técnico)</h2>
+      <p class="muted">Lista de incidencias asignadas a tu usuario</p>
+      <table>
+        <thead><tr><th>Código</th><th>Problema</th><th>Estado</th><th>Fecha asignación</th></tr></thead>
+        <tbody>
+          <tr><td>PC-001</td><td>No enciende</td><td>Pendiente</td><td>2025-10-04</td></tr>
+          <tr><td>PC-045</td><td>BlueScreen</td><td>En reparación</td><td>2025-10-08</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4 -->
+    <section id="r4">
+      <h2>Atender incidencia</h2>
+      <div class="row">
+        <div class="col">
+          <label for="incidencia_sel">Seleccionar incidencia</label>
+          <select id="incidencia_sel">
+            <option>PC-001 - No enciende</option>
+            <option>PC-045 - BlueScreen</option>
+          </select>
+        </div>
+        <div class="col">
+          <label>Estado actual</label>
+          <div class="card">Pendiente</div>
+        </div>
+      </div>
+
+      <label>Acción realizada</label>
+      <select>
+        <option>Resuelto en sitio</option>
+        <option>Trasladado a soporte</option>
+        <option>En espera de repuesto</option>
+      </select>
+
+      <label style="margin-top:12px">Informe técnico</label>
+      <textarea placeholder="Registrar las tareas realizadas, piezas cambiadas, observaciones..."></textarea>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn">Marcar como solucionado</button>
+        <button>Solicitar repuesto</button>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section id="r5">
+      <h2>Consultar historial de equipo</h2>
+      <form>
+        <label for="codigo_hist">Código del equipo</label>
+        <input id="codigo_hist" type="text" placeholder="EJ: PC-2025-001" />
+        <div style="margin-top:12px">
+          <button class="btn" type="button">Buscar historial</button>
+        </div>
+      </form>
+
+      <div style="margin-top:12px">
+        <table>
+          <thead><tr><th>Fecha</th><th>Problema</th><th>Técnico</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>2025-03-10</td><td>Fuente dañada</td><td>Juan Pérez</td><td>Solucionado</td></tr>
+            <tr><td>2025-06-01</td><td>Actualización BIOS</td><td>María Gómez</td><td>Solucionado</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section id="r6">
+      <h2>Reportes y dashboard (Jefe)</h2>
+      <div class="row">
+        <div class="col card">
+          <h3 style="margin:0">Incidencias Pendientes</h3>
+          <p class="small">12</p>
+        </div>
+        <div class="col card">
+          <h3 style="margin:0">Resueltas hoy</h3>
+          <p class="small">5</p>
+        </div>
+        <div class="col card">
+          <h3 style="margin:0">Técnico top</h3>
+          <p class="small">María Gómez - 8</p>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <label>Filtrar por fecha</label>
+        <div class="row">
+          <input type="date" />
+          <input type="date" />
+          <button class="btn">Generar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section id="r7">
+      <h2>Diccionario de fallas</h2>
+      <label for="search_falla">Buscar por palabra clave</label>
+      <input id="search_falla" type="text" placeholder="Ej: " />
+      <div style="margin-top:12px">
+        <button class="btn">Buscar</button>
+        <button style="margin-left:8px">Agregar nueva solución</button>
+      </div>
+
+      <div style="margin-top:12px">
+        <table>
+          <thead><tr><th>Problema</th><th>Solución</th><th>Última modificación</th></tr></thead>
+          <tbody>
+            <tr><td>No enciende</td><td>Revisar fuente / Cables / Memoria</td><td>2025-09-30</td></tr>
+            <tr><td>BlueScreen</td><td>Actualizar drivers / Revisar RAM</td><td>2025-10-02</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.querySelectorAll('nav button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const tgt = btn.getAttribute('data-target');
+        document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+        document.getElementById(tgt).classList.add('active');
+      });
+    });
+
+    // auto fill current datetime in registrar incidencia
+    const dt = new Date();
+    const tzOffset = dt.getTimezoneOffset();
+    const localISOTime = new Date(dt.getTime() - (tzOffset*60000)).toISOString().slice(0,16);
+    const fechaInput = document.getElementById('fecha');
+    if(fechaInput) fechaInput.value = localISOTime;
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Papas Broather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/politicas.css}">
+</head>
+
+<body>
+
+    <!-- Navbar --> 
+    <nav th:replace="~{componentes/navbar :: nav-bar}"></nav>
+
+
+    <!-- Politicas -->
+    <main class="faq-container">
+        <h1 class="faq-title">Políticas de Privacidad</h1>
+
+        <section class="faq-category">
+            <h2>Información Recopilada</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Qué tipo de información recopilamos?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Recopilamos datos personales como nombre, correo electrónico, número de teléfono y ubicación
+                        cuando realizas un pedido o contactas nuestro servicio.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Cómo recopilamos esta información?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Recopilamos información a través de formularios en nuestro sitio web, aplicaciones de pago y
+                        cookies para mejorar tu experiencia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-category">
+            <h2>Uso de la Información</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Cómo utilizamos la información recopilada?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Usamos tu información para procesar pedidos, mejorar nuestro servicio y enviarte promociones
+                        relevantes.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Compartimos tu información con terceros?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>No vendemos ni compartimos tu información personal con terceros. Solo la usamos para mejorar
+                        nuestros servicios y cumplir con regulaciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-category">
+            <h2>Protección y Seguridad</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Cómo protegemos tu información?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Implementamos medidas de seguridad como cifrado de datos y accesos restringidos para proteger tu
+                        información personal.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Por cuánto tiempo almacenamos tus datos?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Solo almacenamos tu información mientras sea necesaria para la prestación de servicios o
+                        cumpliendo con regulaciones legales.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-category">
+            <h2>Tus Derechos</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Cómo puedes acceder, modificar o eliminar tus datos?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Puedes solicitar acceso, modificación o eliminación de tu información contactándonos a través de
+                        nuestro correo de soporte.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>¿Cómo puedes retirar tu consentimiento?</h3>
+                    <span class="toggle-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Si deseas que dejemos de utilizar tus datos, puedes solicitarlo y haremos los ajustes necesarios.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+   <div th:replace="~{componentes/footer :: footer}"></div>
+    
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="@{/js/politicas.js}"></script>
+
+</body>
+
+</html>
